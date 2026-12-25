@@ -317,8 +317,8 @@ export function useLeafletMap() {
   }
 
   function _makeCourseIcon(course, isSelected) {
-    const ICONS = { easy: '/marker-easy.png', medium: '/marker-medium.png', hard: '/marker-hard.png' };
-    const iconUrl = ICONS[course.difficulty] ?? '/marker-easy.png';
+    const level = ['easy', 'medium', 'hard'].includes(course.difficulty) ? course.difficulty : 'easy';
+    const iconUrl = `${import.meta.env.BASE_URL}marker-${level}.png`;
     const opacity = course._muted ? 0.3 : 1;
     // 이미지 비율 약 1:1.34 (512x687)
     const w = isSelected ? 48 : (course._highlighted ? 40 : 34);

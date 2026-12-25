@@ -1,6 +1,12 @@
 const API_BASE = import.meta.env.VITE_API_BASE_URL || "/api";
 
 async function request(path, options = {}) {
+  // GitHub Pages 데모 빌드에서는 서버 대신 브라우저 안의 예시 API를 쓴다
+  if (import.meta.env.MODE === 'demo') {
+    const { demoRequest } = await import('./demo/demoApi.js');
+    return demoRequest(path, options);
+  }
+
   let response;
   try {
     response = await fetch(`${API_BASE}${path}`, options);

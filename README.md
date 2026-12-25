@@ -7,7 +7,8 @@
 
 출발 전에는 날씨·재난·일몰 데이터로 "지금 이 산에 가도 되는가"를 등급으로 알려 주고, 산행 중에는 6자리 코드 하나로 보호자와 위치를 공유합니다.
 
-> Railway에 배포해 운영했으며, 현재는 서버를 내려 서비스 중단 상태입니다.
+> **🔗 [데모 보기](https://cen04088.github.io/Ola/)** — 서버 없이 브라우저에서 동작하는 체험판입니다. 날씨와 AI 답변은 예시이며 위치는 전송되지 않습니다.
+> <br>실제 서비스는 Railway에 배포해 운영했으며, 현재는 서버를 내린 상태입니다.
 
 ## 한눈에 보기
 
@@ -18,6 +19,25 @@
 | **산행 중** | 6자리 코드 기반 세이프링크로 보호자에게 실시간 위치 공유, 30분·60분 미갱신 시 경고 |
 | **AI** | Claude Haiku 안전 브리핑, Gemini 개인화 조언, BM25 RAG 채팅(지식문서 31개 + 탐방로 302개 코스 + 실시간 컨텍스트) |
 | **설계 원칙** | 점수가 높아도 폭우·강풍·일몰 임박·산불 위험이면 룰로 등급을 강제 하향 — LLM은 설명만 하고 안전 판정은 규칙이 한다 |
+
+## 화면
+
+데모 버전에서 캡처한 화면입니다.
+
+| 산 추천 | 산 상세 |
+|---|---|
+| ![출발 시간과 거리 조건으로 추천한 산 목록과 지도](docs/screenshots/recommend.jpg) | ![북한산의 날씨, 환경 지수, 탐방로 목록](docs/screenshots/detail.jpg) |
+| 출발 시간·강도·거리 조건에 맞는 산을 안전 등급순으로 추천 | 날씨·환경 지수·탐방로·재난위험지구를 한 화면에서 확인 |
+
+| 세이프링크 | 보호자 화면 |
+|---|---|
+| ![6자리 코드를 발급한 안전 공유 화면](docs/screenshots/safelink.jpg) | ![산행자의 이동 경로를 표시한 보호자 지도](docs/screenshots/guardian.jpg) |
+| 산행을 시작하면 6자리 코드를 발급 | 코드만 입력하면 이동 경로와 마지막 수신 시각을 확인 |
+
+| AI 도우미 | 커뮤니티 |
+|---|---|
+| ![비가 올 때 대처법을 답하는 AI 도우미](docs/screenshots/chat.jpg) | ![산행 후기와 안전 제보가 모인 커뮤니티](docs/screenshots/community.jpg) |
+| 산행 안전 질문에 답변 (데모는 예시 답변) | 산행 후기·질문·안전 제보 공유 |
 
 ---
 
@@ -612,6 +632,7 @@ Ola/
 
 | 항목 | 내용 |
 |------|------|
+| 데모 URL | https://cen04088.github.io/Ola/ (GitHub Pages) |
 | 서비스 URL | Railway에 배포했었으나 현재는 서버 중단 상태 |
 | 백엔드 | gunicorn + Django + PostgreSQL (Railway) |
 | 프론트엔드 | Vite 빌드 → WhiteNoise 정적 서빙 |
@@ -628,6 +649,22 @@ Backend:  pip install -r requirements.txt
 Frontend: npm run build
           → Django STATIC_ROOT에 번들 복사
           → WhiteNoise로 서빙
+```
+
+### GitHub Pages 데모
+
+`main`에 `frontend/` 변경이 올라가면 `.github/workflows/pages.yml`이 데모를 빌드해 배포한다. 저장소 Settings → Pages에서 Source를 **GitHub Actions**로 설정해야 한다.
+
+| 항목 | 데모에서의 동작 |
+|------|------|
+| 산·태그·탐방로·재난위험지구 | 백엔드 데이터를 JSON으로 내보내 사용 |
+| 산 추천·사고 예측 | 추천 알고리즘을 JS로 이식, 예측은 학습 모델 결과를 미리 계산 |
+| 날씨·AI 답변 | 예시 데이터 (화면에 표시) |
+| 로그인·글쓰기·세이프링크 | 브라우저 localStorage에만 저장, 외부 전송 없음 |
+
+```powershell
+cd backend; python manage.py export_demo_data   # 데모 데이터 갱신
+cd ../frontend; npm run build:demo              # 데모 빌드
 ```
 
 ### 커뮤니티 샘플 데이터

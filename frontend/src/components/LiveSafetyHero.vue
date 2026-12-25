@@ -12,7 +12,7 @@
     >
       <span class="live-safety-label">
         <i aria-hidden="true"></i>
-        LIVE 안전현황
+        {{ isSample ? '예시 안전현황' : 'LIVE 안전현황' }}
       </span>
       <div class="live-safety-marquee" :class="{ paused: isPaused }">
         <div class="live-safety-track">
@@ -78,6 +78,10 @@ const props = defineProps({
   slides: {
     type: Array,
     default: () => [],
+  },
+  isSample: {
+    type: Boolean,
+    default: false,
   },
   intervalMs: {
     type: Number,

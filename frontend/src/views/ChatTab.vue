@@ -16,7 +16,7 @@
           </div>
           <div>
             <h2 class="chat-title">Ola 안전 도우미</h2>
-            <p class="chat-subtitle">산행 AI · 실시간 응답 중</p>
+            <p class="chat-subtitle">{{ IS_DEMO ? '데모 · 예시 답변' : '산행 AI · 실시간 응답 중' }}</p>
           </div>
         </div>
 
@@ -134,6 +134,7 @@
 <script setup>
 import { nextTick, ref, watch } from 'vue';
 import { chatMessages, chatLoading, chatError, sendMessage, clearChat } from '../composables/useChat.js';
+import { IS_DEMO } from '../demo/isDemo.js';
 import { selectedMountain } from '../composables/useGuide.js';
 
 const input = ref('');

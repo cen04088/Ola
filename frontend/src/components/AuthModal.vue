@@ -9,6 +9,12 @@
         </button>
       </div>
 
+      <div v-if="IS_DEMO" class="auth-form">
+        <p>데모에서는 가입 없이 둘러볼 수 있습니다. 작성한 글과 즐겨찾기는 이 브라우저에만 저장됩니다.</p>
+        <button class="primary-btn wide-field" type="button" :disabled="authLoading" @click="handleLogin">데모 계정으로 시작하기</button>
+      </div>
+
+      <template v-else>
       <div class="auth-tabs">
         <button :class="{ active: authMode === 'login' }" type="button" @click="authMode = 'login'; authError = ''">
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -58,6 +64,7 @@
           <button class="outline-btn" type="button" @click="handleLogout">로그아웃</button>
         </p>
       </form>
+      </template>
     </div>
   </div>
 </template>
@@ -65,6 +72,7 @@
 <script setup>
 import { authError, authForm, authLoading, authMode, authToken, authUser, login, logout, register, showAuthModal } from '../composables/useAuth.js';
 import { loadMyPageData } from '../composables/useUserData.js';
+import { IS_DEMO } from '../demo/isDemo.js';
 import { fetchMyPosts } from '../api.js';
 import { myPosts, myPostsTotal } from '../composables/useCommunity.js';
 

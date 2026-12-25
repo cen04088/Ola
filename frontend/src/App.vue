@@ -4,6 +4,7 @@
       <LiveSafetyHero
         :safety-items="liveSafetyItems"
         :slides="heroThemeSlides"
+        :is-sample="isSampleWeather"
         @select-theme="handleThemeSelect"
       />
     </header>
@@ -17,13 +18,14 @@
 
     <router-view />
 
+    <DemoBanner v-if="DemoBanner" />
     <AuthModal v-if="showAuthModal" />
     <OnboardingModal v-if="showOnboarding" @close="showOnboarding = false" />
   </main>
 </template>
 
 <script setup>
-import { computed, onMounted, ref, watch } from 'vue';
+import { computed, defineAsyncComponent, onMounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { authMode, authUser, loadMe, showAuthModal } from './composables/useAuth.js';
 import { activeInfoPost, communityError, communityView } from './composables/useCommunity.js';
@@ -34,6 +36,10 @@ import LiveSafetyHero from './components/LiveSafetyHero.vue';
 import OnboardingModal from './components/OnboardingModal.vue';
 import SharedSidebar from './components/SharedSidebar.vue';
 import { heroThemeSlides } from './data/heroCuration.js';
+
+const DemoBanner = import.meta.env.MODE === 'demo'
+  ? defineAsyncComponent(() => import('./components/DemoBanner.vue'))
+  : null;
 
 const showOnboarding = ref(!localStorage.getItem('ollaOnboarded'));
 const router = useRouter();
@@ -67,6 +73,9 @@ const WILDFIRE_LABEL = {
   high: '높음',
   very_high: '매우높음',
 };
+
+// 실제 관측값이 아니면 LIVE로 표시하지 않는다
+const isSampleWeather = computed(() => ['mock', 'demo'].includes(weatherData.value?.source));
 
 const liveSafetyItems = computed(() => {
   const w = weatherData.value;

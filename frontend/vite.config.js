@@ -1,7 +1,9 @@
 import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
+  // 데모는 /Ola/ 같은 하위 경로에서도 열리도록 상대 경로로 빌드한다
+  base: mode === "demo" ? "./" : "/",
   plugins: [vue()],
   server: {
     proxy: {
@@ -25,4 +27,4 @@ export default defineConfig({
     // 청크 경고 임계값 상향 (Leaflet이 커서 경고 발생 방지)
     chunkSizeWarningLimit: 800,
   },
-});
+}));

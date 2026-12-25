@@ -55,6 +55,7 @@
             <span aria-hidden="true">🔒</span>
             코드는 산행자의 앱 안전공유 탭에서 확인할 수 있습니다.
           </p>
+          <p v-if="IS_DEMO" class="safelink-code-hint"><span>예시 코드 <strong>DEMO24</strong>를 입력하면 보호자 화면을 볼 수 있습니다.</span></p>
         </div>
 
         <div v-else class="safelink-loading-note">
@@ -130,7 +131,8 @@
         <div class="safelink-side-head">
           <p class="eyebrow">산행 시작</p>
           <h2>세이프링크 생성</h2>
-          <p>산행을 시작하면 보호자 전용 실시간 위치 링크가 생성됩니다.</p>
+          <p v-if="IS_DEMO">데모에서는 위치가 전송되지 않습니다. 만든 코드는 이 브라우저에서만 열립니다.</p>
+          <p v-else>산행을 시작하면 보호자 전용 실시간 위치 링크가 생성됩니다.</p>
         </div>
 
         <div v-if="!safeLinkActive && safeLinkStatus !== 'ended'" class="safelink-create-state">
@@ -291,6 +293,7 @@ import { selectedMountain, weatherData } from '../composables/useGuide.js';
 import { emergencyContacts, loadMyPageData, saveHikingRecord } from '../composables/useUserData.js';
 import { authUser } from '../composables/useAuth.js';
 import { useSafeLink } from '../composables/useSafeLink.js';
+import { IS_DEMO } from '../demo/isDemo.js';
 import { getSafeLinkByCode } from '../api.js';
 
 const router = useRouter();

@@ -435,7 +435,7 @@
             <div v-if="weatherData" key="weather-real" class="mountain-weather-card">
               <div class="mwc-header">
                 <span class="mwc-label">📡 {{ selectedMountain.name }} 날씨</span>
-                <span class="mwc-source">{{ weatherData.source === 'mock' ? '추정값' : '기상청 실황' }}</span>
+                <span class="mwc-source">{{ { mock: '추정값', demo: '예시 데이터' }[weatherData.source] || '기상청 실황' }}</span>
               </div>
               <div class="mwc-row">
                 <span class="mwc-item">
@@ -486,7 +486,7 @@
             <div v-if="fluxData && fluxData.ok" key="flux-real" class="forest-flux-card">
               <div class="ffc-header">
                 <span class="ffc-title">🏔 산행 환경 지수</span>
-                <span class="ffc-station">실시간</span>
+                <span class="ffc-station">{{ fluxData.source === 'demo' ? '예시 데이터' : '실시간' }}</span>
               </div>
               <div class="ffc-badges">
                 <span v-if="fluxData.discomfort_label" :class="['ffc-badge', fluxData.discomfort_index >= 80 ? 'ffc-red' : fluxData.discomfort_index >= 75 ? 'ffc-orange' : fluxData.discomfort_index >= 68 ? 'ffc-yellow' : 'ffc-green']">

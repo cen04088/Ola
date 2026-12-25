@@ -302,7 +302,7 @@ watch(isLocationStale, async (stale) => {
     if (perm === 'granted') {
       new Notification('올라 — 위치 업데이트 없음', {
         body: `산행자 위치가 ${locationStaleMins.value}분째 갱신되지 않았습니다.`,
-        icon: '/logo.png',
+        icon: `${import.meta.env.BASE_URL}logo.png`,
       });
     }
   }
